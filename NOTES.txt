@@ -1,0 +1,17 @@
+* create virtual environment
+	python -m venv venv
+
+* Activate environment
+	venv\Scripts\Activate
+
+* To install fastapi
+	pip install fastapi
+
+
+* To run the server
+	 pip install uvicorn
+
+* To run the app
+	uvicorn main:app --reload
+
+
