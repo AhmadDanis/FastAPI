@@ -1,6 +1,39 @@
 from fastapi import FastAPI
-
+from pydantic import BaseModel
 app = FastAPI()
+
+class User(BaseModel):
+    name: str
+    age: int
+
+class userDetails(BaseModel):
+    name: str
+    age: int
+    email: str
+
+class Address(BaseModel):
+    city:str
+    pincode:int
+
+class UserAddress(BaseModel):
+    name:str
+    age:int
+    address:Address
+
+@app.post("/create-useraddress")
+def create_useraddress(useraddress:UserAddress):
+    return{
+        "message":"user address created",
+        "data":useraddress
+    }
+
+@app.post("/create-userdetail")
+def create_userdetail(user: userDetails):
+    return {
+            "message": "User details created successfully", 
+            "data": user
+    }
+    
 
 #Home route
 @app.get("/")
@@ -42,4 +75,19 @@ def getproduct(limit:int=10): # to handle the no parameter case optional paramet
 @app.get("/items")
 def getproductdetail(name:str = None, price:int=0): # to handle the no parameter case optional parameter is used
     return {"Item name":name, "Item price":price}
+
+#to post data to the server we use post method
+#data validation using pydantic model
+#Json Input handling using pydantic model
+# Post request to create a new user
+#Pydantic helps in data validation and serialization. It ensures that the incoming data adheres to the defined schema, making it easier to work with structured data in FastAPI applications.
+@app.post("/create-user")
+def create_user(user: User):
+    return {
+            "message": "User created successfully", 
+            "data": user
+    }
+
+
+
 
