@@ -11,7 +11,29 @@
 * To run the server
 	 pip install uvicorn
 
+* To install SQLAlchemy
+	pip install sqlalchemy
+
 * To run the app
 	uvicorn main:app --reload
+	uvicorn testdependency:app --reload 
+
+-----------------------------------------------------------------------------------
+
+To make git branch
+
+git branch
+
+* Make sure you have the latest code
+git pull origin main 
+
+* Make a branch 
+git branch feature-login
+
+* checkout branch
+git checkout Path_QueryBody
+
+* Push the branch to GitHub
+git push -u origin Path_QueryBody
 
 
