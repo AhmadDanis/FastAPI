@@ -1,3 +1,6 @@
+FAST API GitHub
+https://github.com/mohitdjcet/fastAPI-Tutorial/tree/CORS
+
 * create virtual environment
 	python -m venv venv
 
@@ -14,12 +17,22 @@
 * To install SQLAlchemy
 	pip install sqlalchemy
 
+* To install dotenv
+	pip install python-dotenv
+
 * To run the app
 	uvicorn main:app --reload
 	uvicorn testdependency:app --reload 
+	uvicorn testsql:app --reload 
 
 -----------------------------------------------------------------------------------
+* To install jwt
+pip install python-jose
 
+* To install Oauth, python-jose
+pip install "python-jose" "passlib[bcrypt]" "python-multipart"
+
+-----------------------------------------------
 To make git branch
 
 git branch
@@ -35,5 +48,7 @@ git checkout Path_QueryBody
 
 * Push the branch to GitHub
 git push -u origin Path_QueryBody
+
+
 
 
